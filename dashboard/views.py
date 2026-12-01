@@ -680,7 +680,8 @@ def add_proveedor_direccion(request, pk):
 def add_proveedores2(request, pk=None):
     usuario = Profile.objects.get(staff=request.user)
     proveedor, created = Proveedor.objects.get_or_create(creado_por=usuario, completo=False)
-    proveedores_dir_ids = Proveedor_direcciones.objects.filter(~Q(estatus__nombre ="REVISION"),~Q(distrito = usuario.distrito)).values_list('id', flat=True)
+    proveedores_dir = Proveedor_direcciones.objects.filter(~Q(estatus__nombre ="REVISION"),~Q(distrito = usuario.distrito))
+    proveedores_dir_ids = proveedores_dir.values_list('id', flat=True)
     
     proveedores = Proveedor.objects.filter(proveedor_direcciones__id__in=proveedores_dir_ids)
     print('proveedores:',proveedores.count())
@@ -699,13 +700,12 @@ def add_proveedores2(request, pk=None):
 
     if request.method == 'POST':
         form = ProveedoresForm(request.POST, instance = proveedor)
-        form_proveedores = ProveedoresDireccionesForm(request.POST, instance=proveedor)
+        form_proveedores = ProveedoresDireccionesForm(request.POST)
         if form.is_valid() and  form_proveedores.is_valid():
             proveedor = form.save(commit=False)
             proveedor.completo = True
             proveedor.save()
-            direcciones =  form_proveedores.save(commit=False)
-            direccion = direcciones[0]
+            direccion =  form_proveedores.save(commit=False)
             direccion.distrito = usuario.distrito
             if usuario.tipo.proveedores == False:
                 estatus = Estatus_proveedor.objects.get(nombre ="REVISION")
