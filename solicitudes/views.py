@@ -902,7 +902,8 @@ def inventario(request):
     existencia = Inventario.objects.filter(
         complete=True,
         producto__servicio = False, 
-        producto__gasto = False
+        producto__gasto = False,
+        producto__baja_item = False
         ).order_by('producto__codigo')
 
     if perfil.tipo.nombre == 'Admin' or perfil.tipo.nombre == 'SuperAdm':
