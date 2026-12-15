@@ -717,9 +717,8 @@ def add_proveedores2(request, pk=None):
             messages.success(request, f'Has agregado correctamente el proveedor {proveedor.razon_social} y sus direcciones')
             return redirect('dashboard-proveedores')
         else:
-            #print(form.errors) 
-            #print(formset.errors) 
-            messages.success(request, f'No está validando{form.errors}{ form_proveedores.errors}')
+            print("ERRORES FORM PROVEEDOR:", form.errors.as_json())
+            print("ERRORES FORM DIRECCIONES:", form_proveedores.errors.as_json())
 
     #else:
     #    form = ProveedoresForm(instance=proveedor)
